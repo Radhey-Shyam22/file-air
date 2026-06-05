@@ -8,6 +8,68 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #f8fafc; /* Beautiful soft slate tint background */
-  color: #0f172a;
+  background-color: #f8fafc; /* Beautiful premium light background */
+  color: #1e293b;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
+
+.animate-float-cloud {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-doc1 {
+  animation: float 4s ease-in-out infinite 0.5s;
+}
+
+.animate-float-doc2 {
+  animation: float-reverse 4.5s ease-in-out infinite 1s;
+}
+
+.animate-float-doc3 {
+  animation: float 4.2s ease-in-out infinite 1.5s;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
 }

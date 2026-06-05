@@ -150,6 +150,7 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
     xhr.onload = () => {
       if (xhr.status === 200) {
         const blob = xhr.response;
+
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -219,13 +220,13 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
           >
             <form onSubmit={handleSubmit} className="space-y-6">
               
-              <div className="text-center space-y-2 max-w-sm mx-auto">
-                <div className="mx-auto w-10.5 h-10.5 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center">
+              <div className="text-center space-y-2.5 max-w-sm mx-auto">
+                <div className="mx-auto w-11 h-11 bg-indigo-50 border border-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center shadow-2xs">
                   <FileDown className="w-5.5 h-5.5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-800">Retrieve a Shared File</h3>
-                  <p className="text-xs text-slate-400">
+                  <h3 className="text-sm font-black text-slate-900">Retrieve a Shared File</h3>
+                  <p className="text-xs text-slate-400 mt-1 font-medium leading-relaxed">
                     Input the 6-character key to check the status or access files instantly.
                   </p>
                 </div>
@@ -239,22 +240,22 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
                     value={keyInput}
                     onChange={handleKeyChange}
                     placeholder="E.G. X9BD4T"
-                    className="w-full tracking-[0.25em] font-mono text-center text-xl font-bold uppercase border-2 border-slate-200 focus:border-indigo-500 focus:ring-3 focus:ring-indigo-100 outline-hidden h-14 bg-white rounded-xl text-slate-800 placeholder:text-slate-300 placeholder:tracking-normal transition-all pr-12"
+                    className="w-full tracking-[0.25em] font-mono text-center text-xl font-black uppercase border border-slate-250 focus:border-indigo-550 focus:ring-4 focus:ring-indigo-100 outline-none h-14 bg-slate-50 rounded-xl text-slate-950 placeholder:text-slate-350 placeholder:tracking-normal transition-all pr-12 shadow-2xs"
                     maxLength={6}
                     autoFocus
                   />
                   {keyInput.length === 6 && !loading ? (
                     <button
                       type="submit"
-                      className="absolute right-2.5 top-2.5 h-9 w-9 bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center rounded-lg shadow-sm transition-all focus:ring-2 focus:ring-indigo-200 cursor-pointer"
+                      className="absolute right-2.5 top-2.5 h-9 w-9 bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center rounded-lg shadow-md hover:scale-[1.02] transition-all cursor-pointer border-none"
                     >
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 text-white" />
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setIsScanning(true)}
-                      className="absolute right-2.5 top-2.5 h-9 w-9 bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-indigo-600 flex items-center justify-center rounded-lg shadow-2xs transition-all focus:ring-2 focus:ring-indigo-100 cursor-pointer"
+                      className="absolute right-2.5 top-2.5 h-9 w-9 bg-white hover:bg-slate-50 border border-slate-200 text-indigo-600 flex items-center justify-center rounded-lg shadow-2xs hover:scale-[1.02] transition-all cursor-pointer"
                       title="Scan QR Code"
                     >
                       <Camera className="w-4.5 h-4.5 animate-pulse" />
@@ -266,31 +267,31 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
                   <button
                     type="submit"
                     disabled={loading || keyInput.length !== 6}
-                    className="w-full h-11 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-100 disabled:text-slate-400 text-white font-medium text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer cursor-not-allowed disabled:shadow-none shadow-sm"
+                    className="w-full h-11 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-100 disabled:text-slate-400 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:shadow-none border-none"
                   >
                     {loading ? (
                       <>
                         <RefreshCcw className="w-4 h-4 animate-spin text-indigo-600" />
-                        <span className="text-slate-500">Retrieving Information...</span>
+                        <span className="text-slate-500 lowercase first-letter:uppercase font-bold text-xs tracking-normal">Retrieving Information...</span>
                       </>
                     ) : (
                       <>
-                        <Search className="w-4 h-4" />
+                        <Search className="w-4 h-4 text-white" />
                         <span>Fetch Transfer Info</span>
                       </>
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 py-1.5">
+                  <div className="flex items-center justify-center gap-2 py-1">
                     <span className="h-[1px] flex-1 bg-slate-100"></span>
-                    <span className="text-[10px] text-slate-300 uppercase tracking-widest font-bold">Or Scan</span>
+                    <span className="text-[9px] text-slate-400 uppercase tracking-widest font-extrabold font-mono">Or Scan</span>
                     <span className="h-[1px] flex-1 bg-slate-100"></span>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setIsScanning(true)}
-                    className="w-full h-11 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs rounded-xl shadow-2xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full h-11 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
                   >
                     <Camera className="w-4 h-4 text-indigo-600 animate-pulse" />
                     <span>Scan File QR Code</span>
@@ -300,9 +301,9 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
 
               {/* Input Error states */}
               {error && (
-                <div className="p-3 bg-slate-50 border border-slate-100 rounded-lg text-slate-600 text-xs flex items-center gap-2 max-w-sm mx-auto shadow-2xs">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-amber-500" />
-                  <span className="font-medium text-slate-600 leading-relaxed">{error}</span>
+                <div className="p-3 bg-amber-50 border border-amber-100 rounded-xl text-amber-800 text-xs flex items-center gap-2.5 max-w-sm mx-auto shadow-2xs text-left">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 animate-bounce" />
+                  <span className="font-bold leading-relaxed">{error}</span>
                 </div>
               )}
 
@@ -321,32 +322,32 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
             {(() => {
               const DynamicFileIcon = getFileIconComponent(fileDetails.mimetype, fileDetails.filename);
               return (
-                <div className="w-14 h-14 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-2xs">
+                <div className="w-14 h-14 rounded-full bg-indigo-50 border border-indigo-150 text-indigo-650 flex items-center justify-center mx-auto shadow-md">
                   <DynamicFileIcon className="w-7 h-7" />
                 </div>
               );
             })()}
 
             <div className="space-y-2">
-              <div className="mx-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-[10px] font-mono uppercase tracking-wider">
-                <span className="font-bold">Key Verified:</span> {fileDetails.key}
+              <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-650 text-[10px] font-mono uppercase tracking-widest font-extrabold shadow-2xs">
+                <span>Key Verified:</span> {fileDetails.key}
               </div>
-              <h3 className="text-lg font-bold text-slate-900 truncate px-4" title={fileDetails.filename}>
+              <h3 className="text-base font-black text-slate-900 truncate px-4" title={fileDetails.filename}>
                 {fileDetails.filename}
               </h3>
-              <p className="text-xs text-slate-400 font-mono">
-                Size: <span className="font-semibold text-slate-700">{formatBytes(fileDetails.size)}</span>
+              <p className="text-xs text-slate-500 font-bold">
+                Size: <span className="font-mono text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded-md">{formatBytes(fileDetails.size)}</span>
               </p>
             </div>
 
             {/* Expire and count indicators summary */}
-            <div className="grid grid-cols-2 gap-3 bg-slate-50 p-4 border border-slate-100 rounded-xl text-left">
+            <div className="grid grid-cols-2 gap-3.5 bg-slate-50 border border-slate-150 p-4 rounded-xl text-left shadow-2xs">
               <div>
                 <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
                   Active Lifespan
                 </p>
-                <p className="text-xs font-semibold text-slate-700 mt-1 flex items-center gap-1 font-mono">
-                  <Clock className="w-3.5 h-3.5 text-indigo-500 animate-pulse" />
+                <p className="text-xs font-bold text-slate-700 mt-1.5 flex items-center gap-1.5 font-mono">
+                  <Clock className="w-3.5 h-3.5 text-indigo-600 animate-pulse" />
                   {timeRemaining}
                 </p>
               </div>
@@ -354,7 +355,7 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
                 <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
                   Security Status
                 </p>
-                <p className="text-xs font-semibold text-slate-700 mt-1">
+                <p className="text-xs font-bold text-slate-700 mt-1.5">
                   {fileDetails.singleUse ? "One-Download Only" : "Standard Multi-use"}
                 </p>
               </div>
@@ -362,8 +363,8 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
 
             {/* Help guidelines explaining download logic */}
             {fileDetails.singleUse && (
-              <div className="p-3 bg-amber-50 rounded-lg text-[11px] text-amber-700 leading-relaxed text-left flex gap-1.5 items-start">
-                <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+              <div className="p-3.5 bg-amber-50 border border-amber-100 rounded-xl text-[10px] text-amber-700 leading-relaxed text-left flex gap-2 items-start shadow-2xs">
+                <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 animate-pulse" />
                 <span>
                   <strong>Important:</strong> This file is configured as high-security <strong>Single-Download</strong>. After clicking the stream trigger below, it is permanently deleted from server disks.
                 </span>
@@ -371,19 +372,19 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
             )}
 
             {isDownloading ? (
-              <div className="space-y-4 p-4 border border-indigo-100 bg-indigo-50/50 rounded-2xl text-left">
+              <div className="space-y-4 p-4 border border-indigo-150 bg-indigo-50/50 rounded-2xl text-left shadow-2xs">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <RefreshCcw className="w-3.5 h-3.5 animate-spin" />
+                  <span className="text-xs font-bold text-indigo-650 uppercase tracking-wider flex items-center gap-1.5">
+                    <RefreshCcw className="w-3.5 h-3.5 animate-spin text-indigo-600" />
                     Downloading...
                   </span>
-                  <span className="text-xs font-mono font-semibold text-indigo-600">
+                  <span className="text-xs font-mono font-black text-indigo-605">
                     {downloadProgress}%
                   </span>
                 </div>
 
                 {/* Progress bar */}
-                <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/50">
+                <div className="w-full h-2.5 bg-slate-100 border border-slate-200 rounded-full overflow-hidden shadow-inner">
                   <motion.div 
                     className="h-full bg-indigo-600 rounded-full"
                     initial={{ width: "0%" }}
@@ -393,33 +394,33 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
                 </div>
 
                 {/* Stats row */}
-                <div className="grid grid-cols-2 gap-3 pt-1 text-xs">
+                <div className="grid grid-cols-2 gap-3 pt-1 text-xs font-medium">
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
                       Downloaded
                     </span>
-                    <span className="font-mono text-slate-700 font-medium whitespace-nowrap">
-                      {formatBytes(downloadedBytes)} <span className="text-slate-400">/ {formatBytes(fileDetails.size)}</span>
+                    <span className="font-mono text-slate-800 font-bold whitespace-nowrap">
+                      {formatBytes(downloadedBytes)} <span className="text-slate-400 font-medium">/ {formatBytes(fileDetails.size)}</span>
                     </span>
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
                       Speed
                     </span>
-                    <span className="font-mono text-slate-700 font-semibold whitespace-nowrap">
+                    <span className="font-mono text-slate-800 font-bold whitespace-nowrap">
                       {formatBytes(downloadSpeed)}/s
                     </span>
                   </div>
                 </div>
 
                 {/* ETA and Cancel row */}
-                <div className="flex justify-between items-center pt-2 border-t border-slate-200/45 text-xs">
-                  <span className="text-slate-500 font-mono italic">
+                <div className="flex justify-between items-center pt-2 border-t border-slate-150 text-xs font-bold">
+                  <span className="text-slate-450 font-mono italic font-medium">
                     {downloadEta || "estimating..."}
                   </span>
                   <button
                     onClick={cancelDownload}
-                    className="px-3 py-1.5 text-xs font-semibold text-rose-500 hover:text-white hover:bg-rose-500 border border-slate-200 hover:border-rose-500 rounded-lg transition-all cursor-pointer shadow-2xs"
+                    className="px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-150 rounded-lg transition shadow-2xs cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -430,9 +431,9 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
               <button
                 disabled={isDownloading}
                 onClick={handleDownload}
-                className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition-all shadow-md shadow-indigo-100 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-12 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold text-sm tracking-wide rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer border-none"
               >
-                <Download className="w-4 h-4 animate-bounce" />
+                <Download className="w-4 h-4 animate-bounce text-white" />
                 <span>Download & Stream Original</span>
               </button>
             )}
@@ -440,7 +441,7 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
             {/* Go Back button */}
             <button
               onClick={clearAndReset}
-              className="text-xs font-semibold text-slate-400 hover:text-slate-600 hover:underline transition-colors block mx-auto cursor-pointer"
+              className="text-xs font-bold text-slate-500 hover:text-slate-800 hover:underline transition-all block mx-auto cursor-pointer"
             >
               Search for Another Key
             </button>
