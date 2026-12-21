@@ -129,7 +129,7 @@ export default function QRScanner({ onScanSuccess, onClose }: QRScannerProps) {
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
-        className="relative w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 flex flex-col"
+        className="relative w-full max-w-md max-h-[90dvh] bg-white rounded-2xl shadow-xl overflow-y-auto border border-slate-100 flex flex-col"
       >
         {/* Header bar */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-50/50">

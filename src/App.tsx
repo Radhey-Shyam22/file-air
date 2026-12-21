@@ -43,21 +43,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-[#fbfbfe] via-[#f5f5fc] to-[#fcfcfe] text-slate-800 font-sans flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
+    <div className="relative min-h-screen w-full bg-gradient-to-tr from-[#fbfbfe] via-[#f5f5fc] to-[#fcfcfe] text-slate-800 font-sans flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900 overflow-x-clip">
       
       {/* Decorative Blur Overlays for Premium Light Theme */}
-      <div className="absolute top-[5%] left-[-10%] w-[60%] h-[40%] rounded-full bg-violet-200/40 blur-[130px] pointer-events-none -z-10" />
-      <div className="absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-blue-100/40 blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-[20%] left-[10%] w-[40%] h-[40%] rounded-full bg-pink-150/20 blur-[130px] pointer-events-none -z-10" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden -z-10" aria-hidden="true">
+        <div className="absolute top-[5%] left-[-10%] w-[60%] h-[40%] rounded-full bg-violet-200/40 blur-[130px]" />
+        <div className="absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-blue-100/40 blur-[120px]" />
+        <div className="absolute bottom-[20%] left-[10%] w-[40%] h-[40%] rounded-full bg-pink-100/30 blur-[130px]" />
+      </div>
 
       {/* Top Header Navigation bar */}
-      <nav className="w-full bg-white/70 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-18 items-center">
+      <nav className="w-full bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 transition-all duration-300">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16 sm:h-[72px] items-center gap-3">
             {/* Logo area */}
-            <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.location.reload()}>
-              <div className="h-10 w-10 bg-gradient-to-tr from-violet-600 via-indigo-600 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-600/20">
-                <Share2 className="w-5 h-5 transform -rotate-12" />
+            <div className="flex items-center gap-2 cursor-pointer shrink-0" onClick={() => window.location.reload()}>
+              <div className="h-9 w-9 sm:h-10 sm:w-10 bg-gradient-to-tr from-violet-600 via-indigo-600 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-600/20 shrink-0">
+                <Share2 className="w-4.5 h-4.5 sm:w-5 sm:h-5 transform -rotate-12" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center">
@@ -210,39 +212,39 @@ export default function App() {
       </nav>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+      <main className="flex-1 w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12 space-y-12 sm:space-y-16">
         
         {/* 1. HERO HEADER SECTION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4 sm:pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2 sm:pt-6">
           
           {/* Hero Left Content Text */}
-          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-150 text-indigo-600 text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-              <span>Next-Generation Temporary Transport</span>
+          <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6 text-center lg:text-left">
+            <div className="inline-flex max-w-full items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 shrink-0 animate-pulse" />
+              <span className="leading-tight">Next-Generation Temporary Transport</span>
             </div>
             
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-5.5xl font-black tracking-tight text-slate-950 leading-tight">
+            <div className="space-y-2.5">
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight text-slate-950 leading-[1.12]">
                 Secure File <br />
                 <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-500 bg-clip-text text-transparent">
                   Air Transfers
                 </span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-500 font-medium max-w-md mx-auto lg:mx-0 leading-relaxed pr-2">
+              <p className="text-sm sm:text-base text-slate-500 font-medium max-w-md mx-auto lg:mx-0 leading-relaxed">
                 Transfer your files quickly, securely and across any device with iX Transfer.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-1 sm:pt-2 max-w-sm sm:max-w-none mx-auto lg:mx-0">
               <button
                 onClick={() => {
                   setActiveTab("send");
                   scrollToMainCard();
                 }}
-                className="w-full sm:w-auto h-12.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-full px-8 transition-all duration-300 shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/35 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-full px-8 transition-all duration-300 shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/35 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Upload className="w-4 h-4" />
+                <Upload className="w-4 h-4 shrink-0" />
                 <span>Send File</span>
               </button>
               
@@ -251,27 +253,27 @@ export default function App() {
                   setActiveTab("receive");
                   scrollToMainCard();
                 }}
-                className="w-full sm:w-auto h-12.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-full px-8 border border-slate-200 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto h-12 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-full px-8 border border-slate-200 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Download className="w-4 h-4 text-indigo-500" />
+                <Download className="w-4 h-4 shrink-0 text-indigo-500" />
                 <span>Receive File</span>
               </button>
             </div>
           </div>
 
           {/* Hero Right Floating Graphics Illustration (Replicating exact image structure) */}
-          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[340px] md:min-h-[400px] overflow-visible">
+          <div className="lg:col-span-6 min-w-0 w-full relative flex items-center justify-center min-h-[240px] sm:min-h-[340px] md:min-h-[400px] overflow-hidden sm:overflow-visible">
             
             {/* Hologram Circle Pedestal Rings */}
-            <div className="absolute w-[240px] h-[70px] border border-indigo-500/10 rounded-full bottom-8 rotate-[12deg] flex items-center justify-center animate-pulse-slow">
-              <div className="w-[180px] h-[50px] border border-indigo-500/20 rounded-full border-dashed" />
+            <div className="absolute w-[220px] sm:w-[240px] h-[64px] sm:h-[70px] border border-indigo-500/10 rounded-full bottom-5 sm:bottom-8 rotate-[12deg] flex items-center justify-center animate-pulse-slow">
+              <div className="w-[165px] sm:w-[180px] h-[46px] sm:h-[50px] border border-indigo-500/20 rounded-full border-dashed" />
             </div>
             
             {/* Ambient Background Gradient Orb */}
-            <div className="absolute w-56 h-56 rounded-full bg-indigo-500/10 blur-[60px] top-[15%] pointer-events-none -z-10" />
+            <div className="absolute w-48 sm:w-56 h-48 sm:h-56 rounded-full bg-indigo-500/10 blur-[60px] top-[15%] pointer-events-none -z-10" />
 
             {/* Glowing Cloud Core Graphic */}
-            <div className="relative animate-float-cloud flex items-center justify-center transform scale-90 sm:scale-100">
+            <div className="relative animate-float-cloud flex items-center justify-center transform scale-75 sm:scale-95 lg:scale-100">
               
               {/* Back Soft Ring */}
               <div className="absolute w-44 h-44 rounded-full bg-[#eef2ff] border border-indigo-50/60 shadow-inner translate-y-3" />
@@ -287,14 +289,14 @@ export default function App() {
                 
                 {/* Center Giant arrow pointing UP in cloud */}
                 <div className="relative z-20 flex flex-col items-center justify-center mt-4">
-                  <div className="h-14 w-14 bg-gradient-to-tr from-indigo-550 to-violet-600 rounded-2xl flex items-center justify-center text-white shadow-md shadow-indigo-600/20 animate-pulse">
+                  <div className="h-14 w-14 bg-gradient-to-tr from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white shadow-md shadow-indigo-600/20 animate-pulse">
                     <ArrowRight className="w-7 h-7 transform -rotate-90 stroke-[3]" />
                   </div>
                 </div>
               </div>
 
               {/* Pedestal Base Oval disc under cloud */}
-              <div className="absolute -bottom-8 w-32 h-6 bg-gradient-to-r from-violet-650 to-indigo-650 opacity-15 blur-md rounded-full shadow-lg z-0" />
+              <div className="absolute -bottom-8 w-32 h-6 bg-gradient-to-r from-violet-600 to-indigo-600 opacity-15 blur-md rounded-full shadow-lg z-0" />
             </div>
 
             {/* Orbiting Document Formats Blocks (Red, Blue, Green, Purple matches image) */}
@@ -358,19 +360,19 @@ export default function App() {
         <div 
           ref={mainCardRef}
           id="main-control-card" 
-          className="w-full bg-white rounded-3xl border border-slate-200/50 shadow-[0_20px_50px_-20px_rgba(99,102,241,0.08)] overflow-hidden flex flex-col scroll-mt-24"
+          className="w-full min-w-0 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/60 shadow-[0_20px_50px_-20px_rgba(99,102,241,0.08)] overflow-hidden flex flex-col scroll-mt-24"
         >
           {/* Header Area of Card */}
-          <div className="p-4 sm:p-6 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="p-4 sm:p-6 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                 {activeTab === "send" ? <Upload className="w-5 h-5 animate-pulse" /> : <Download className="w-5 h-5 animate-pulse" />}
               </div>
-              <div className="text-left">
-                <h2 className="text-lg font-extrabold text-slate-900 leading-tight">
+              <div className="text-left min-w-0">
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
                   {activeTab === "send" ? "Upload Your Files" : "Retrieve Your Shared Files"}
                 </h2>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block truncate">
                   {activeTab === "send" ? "Temporary Cloud Hosting Protocol" : "Security Verified Link Handshake"}
                 </span>
               </div>
@@ -413,10 +415,10 @@ export default function App() {
           </div>
 
           {/* Sub-modules Content Structure */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-150/85">
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 min-w-0">
             
             {/* Functional Upload Section Or Download Section */}
-            <div className="lg:col-span-8 flex flex-col justify-center min-h-[350px]">
+            <div className="lg:col-span-8 min-w-0 flex flex-col justify-center min-h-[280px] sm:min-h-[350px]">
               {activeTab === "send" ? (
                 <UploadSection onUploadSuccess={triggerStatsRefresh} />
               ) : (
@@ -428,7 +430,7 @@ export default function App() {
             </div>
 
             {/* Supported Formats Preview card column (Perfect match of mock layout right side) */}
-            <div className="lg:col-span-4 p-6 sm:p-8 bg-slate-50/20 flex flex-col justify-between">
+            <div className="lg:col-span-4 min-w-0 p-4 sm:p-6 md:p-8 bg-slate-50/20 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="text-left pb-2 border-b border-slate-100">
                   <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest">
@@ -442,7 +444,7 @@ export default function App() {
                 <div className="grid grid-cols-2 gap-3">
                   
                   {/* PDF Card */}
-                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-250 transition-all shadow-2xs group">
+                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-200 transition-all shadow-2xs group">
                     <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-500 border border-rose-100 flex items-center justify-center font-black text-xs font-mono shadow-inner group-hover:scale-105 transition-transform">
                       PDF
                     </div>
@@ -450,7 +452,7 @@ export default function App() {
                   </div>
 
                   {/* DOC Card */}
-                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-250 transition-all shadow-2xs group">
+                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-200 transition-all shadow-2xs group">
                     <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-500 border border-blue-100 flex items-center justify-center font-black text-xs font-mono shadow-inner group-hover:scale-105 transition-transform">
                       DOC
                     </div>
@@ -458,7 +460,7 @@ export default function App() {
                   </div>
 
                   {/* JPG Card */}
-                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-250 transition-all shadow-2xs group">
+                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-200 transition-all shadow-2xs group">
                     <div className="w-10 h-10 rounded-xl bg-violet-50 text-violet-500 border border-violet-100 flex items-center justify-center font-black text-xs font-mono shadow-inner group-hover:scale-105 transition-transform">
                       JPG
                     </div>
@@ -466,7 +468,7 @@ export default function App() {
                   </div>
 
                   {/* PNG Card */}
-                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-250 transition-all shadow-2xs group">
+                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center hover:border-indigo-200 transition-all shadow-2xs group">
                     <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-500 border border-emerald-100 flex items-center justify-center font-black text-xs font-mono shadow-inner group-hover:scale-105 transition-transform">
                       PNG
                     </div>
@@ -492,30 +494,30 @@ export default function App() {
         </div>
 
         {/* 3. TRANSFER NETWORK STATUS DASHBOARD TABLE (Detailed match of visual table) */}
-        <div id="status-dashboard-section" className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="h-2.5 w-2.5 bg-indigo-600 rounded-full animate-ping" />
-              <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-widest">
+        <div id="status-dashboard-section" className="w-full min-w-0 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="h-2.5 w-2.5 bg-indigo-600 rounded-full animate-ping shrink-0" />
+              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-widest truncate">
                 Transfer Network Status
               </h3>
             </div>
             <button 
               onClick={triggerStatsRefresh}
-              className="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 hover:underline transition-all uppercase tracking-wider"
+              className="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 hover:underline transition-all uppercase tracking-wider shrink-0 cursor-pointer"
             >
               View All
             </button>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200/50 shadow-sm overflow-hidden p-6 space-y-6">
+          <div className="w-full min-w-0 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden p-4 sm:p-6 space-y-5 sm:space-y-6">
             
             {/* Real System Stats Row (database connections, nodes) */}
             <StatsDashboard refreshTrigger={refreshStats} />
 
             {/* Simulated Live Action Table representing image exactly */}
-            <div className="border-t border-slate-100 pt-6 overflow-x-auto">
-              <table className="w-full text-left min-w-[600px] border-collapse">
+            <div className="w-full max-w-full border-t border-slate-100 pt-5 sm:pt-6 overflow-x-auto">
+              <table className="w-full text-left min-w-[580px] border-collapse">
                 <thead>
                   <tr className="border-b border-slate-100 text-slate-400 text-[10px] font-extrabold uppercase tracking-widest pb-3">
                     <th className="pb-3 px-2">File Name</th>
@@ -614,13 +616,13 @@ export default function App() {
         </div>
 
         {/* 4. IX PRODUCTS GRID PANEL */}
-        <div id="products-section" className="space-y-4 text-center">
-          <div className="space-y-1">
-            <h3 className="text-lg font-black text-slate-900 uppercase tracking-widest flex items-center justify-center gap-1.5">
-              <Database className="w-4.5 h-4.5 text-indigo-600" />
-              iX Transfer Products
+        <div id="products-section" className="w-full min-w-0 space-y-4 text-center">
+          <div className="space-y-1 px-2">
+            <h3 className="text-base sm:text-lg font-black text-slate-900 uppercase tracking-widest flex items-center justify-center gap-1.5 flex-wrap">
+              <Database className="w-4.5 h-4.5 text-indigo-600 shrink-0" />
+              <span>iX Transfer Products</span>
             </h3>
-            <p className="text-xs text-slate-400 font-medium">
+            <p className="text-xs text-slate-400 font-medium max-w-md mx-auto">
               We specialize in custom file formatting channels tailored for extreme end security.
             </p>
           </div>
@@ -628,7 +630,7 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             
             {/* PDF product */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-150/45 text-left flex flex-col justify-between hover:border-rose-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/60 text-left flex flex-col justify-between hover:border-rose-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
               <div className="space-y-3">
                 <div className="h-10 w-10 rounded-xl bg-rose-50 border border-rose-100 text-rose-500 flex items-center justify-center font-black text-xs font-mono shrink-0 shadow-inner">
                   PDF
@@ -647,7 +649,7 @@ export default function App() {
             </div>
 
             {/* DOC product */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-150/45 text-left flex flex-col justify-between hover:border-blue-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/60 text-left flex flex-col justify-between hover:border-blue-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
               <div className="space-y-3">
                 <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-500 flex items-center justify-center font-black text-xs font-mono shrink-0 shadow-inner">
                   DOC
@@ -666,7 +668,7 @@ export default function App() {
             </div>
 
             {/* JPG product */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-150/45 text-left flex flex-col justify-between hover:border-violet-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/60 text-left flex flex-col justify-between hover:border-violet-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
               <div className="space-y-3">
                 <div className="h-10 w-10 rounded-xl bg-violet-50 border border-violet-100 text-violet-500 flex items-center justify-center font-black text-xs font-mono shrink-0 shadow-inner">
                   JPG
@@ -685,7 +687,7 @@ export default function App() {
             </div>
 
             {/* PNG product */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-150/45 text-left flex flex-col justify-between hover:border-emerald-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/60 text-left flex flex-col justify-between hover:border-emerald-300 transition hover:shadow-md hover:-translate-y-0.5 duration-300 group">
               <div className="space-y-3">
                 <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-500 flex items-center justify-center font-black text-xs font-mono shrink-0 shadow-inner">
                   PNG
@@ -707,13 +709,13 @@ export default function App() {
         </div>
 
         {/* 5. ABOUT US AND CAREERS SUBSECTION BLOCKS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+        <div className="w-full min-w-0 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pt-2 sm:pt-4">
           
           {/* About us Left Card column */}
-          <div id="about-section" className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/50 shadow-sm text-left flex flex-col md:flex-row gap-6 items-start hover:shadow-md transition">
-            <div className="flex-1 space-y-4">
+          <div id="about-section" className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/60 shadow-sm text-left flex flex-col sm:flex-row md:flex-col lg:flex-row gap-5 sm:gap-6 items-start hover:shadow-md transition min-w-0">
+            <div className="flex-1 min-w-0 space-y-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+                <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <h4 className="text-base font-extrabold text-slate-900">
@@ -734,17 +736,17 @@ export default function App() {
             </div>
 
             {/* Custom vector shield icon matching image */}
-            <div className="w-[110px] h-[110px] bg-indigo-50/40 rounded-2xl border border-indigo-100 flex items-center justify-center shrink-0 self-center shadow-inner relative overflow-hidden">
+            <div className="w-24 h-24 sm:w-[110px] sm:h-[110px] bg-indigo-50/40 rounded-2xl border border-indigo-100 flex items-center justify-center shrink-0 self-center shadow-inner relative overflow-hidden">
               <div className="absolute w-24 h-24 rounded-full bg-indigo-500/5 -bottom-4 -left-4" />
-              <ShieldCheck className="w-12 h-12 text-indigo-500 animate-pulse relative z-10" />
+              <ShieldCheck className="w-10 h-10 sm:w-12 sm:h-12 text-indigo-500 animate-pulse relative z-10" />
             </div>
           </div>
 
           {/* Careers Right Card Column */}
-          <div id="careers-section" className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/50 shadow-sm text-left flex flex-col md:flex-row gap-6 items-start hover:shadow-md transition">
-            <div className="flex-1 space-y-4">
+          <div id="careers-section" className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/60 shadow-sm text-left flex flex-col sm:flex-row md:flex-col lg:flex-row gap-5 sm:gap-6 items-start hover:shadow-md transition min-w-0">
+            <div className="flex-1 min-w-0 space-y-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2.5 bg-violet-50 text-violet-600 rounded-xl">
+                <div className="p-2.5 bg-violet-50 text-violet-600 rounded-xl shrink-0">
                   <Briefcase className="w-5 h-5" />
                 </div>
                 <h4 className="text-base font-extrabold text-slate-900">
@@ -758,17 +760,17 @@ export default function App() {
 
               <button 
                 onClick={() => alert("We are currently hiring security auditors, full-stack engineers, and cloud network architects. Please contact hr@ixtransfer.com.")}
-                className="h-9 bg-indigo-650 hover:bg-indigo-750 text-white font-bold text-xs uppercase tracking-wider px-5 rounded-lg transition shadow-xs cursor-pointer"
+                className="h-9 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider px-5 rounded-lg transition shadow-xs cursor-pointer"
               >
                 View Open Positions
               </button>
             </div>
 
             {/* Custom desk/chair graphic block from image */}
-            <div className="w-[110px] h-[110px] bg-violet-50/40 rounded-2xl border border-violet-100 flex items-center justify-center shrink-0 self-center shadow-inner relative overflow-hidden">
-              <div className="absolute w-24 h-24 rounded-full bg-violet-550/5 -top-4 -right-4" />
+            <div className="w-24 h-24 sm:w-[110px] sm:h-[110px] bg-violet-50/40 rounded-2xl border border-violet-100 flex items-center justify-center shrink-0 self-center shadow-inner relative overflow-hidden">
+              <div className="absolute w-24 h-24 rounded-full bg-violet-500/5 -top-4 -right-4" />
               <div className="relative text-violet-500 flex flex-col items-center">
-                <Briefcase className="w-10 h-10 animate-bounce" />
+                <Briefcase className="w-9 h-9 sm:w-10 sm:h-10 animate-bounce" />
                 <span className="text-[7px] font-bold tracking-widest uppercase mt-1">HR ACTIVE</span>
               </div>
             </div>
@@ -787,12 +789,12 @@ export default function App() {
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
         <div className="absolute top-[-30%] left-[25%] w-[50%] h-[50%] rounded-full bg-indigo-600/10 blur-[130px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 pb-12">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12">
           
           {/* Logo, tagline, socials */}
-          <div className="md:col-span-4 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
             <div className="flex items-center gap-2.5">
-              <div className="h-9 w-9 bg-indigo-550 rounded-lg flex items-center justify-center text-white shadow-md">
+              <div className="h-9 w-9 bg-indigo-500 rounded-lg flex items-center justify-center text-white shadow-md shrink-0">
                 <Share2 className="w-4.5 h-4.5 transform -rotate-12" />
               </div>
               <div className="flex items-center">
@@ -840,7 +842,7 @@ export default function App() {
           </div>
 
           {/* Column Products Links */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h5 className="text-xs font-bold text-white uppercase tracking-widest">
               Products
             </h5>
@@ -853,7 +855,7 @@ export default function App() {
           </div>
 
           {/* Column Company Links */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h5 className="text-xs font-bold text-white uppercase tracking-widest">
               Company
             </h5>
@@ -866,7 +868,7 @@ export default function App() {
           </div>
 
           {/* Column Support Links */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h5 className="text-xs font-bold text-white uppercase tracking-widest">
               Support
             </h5>
@@ -879,7 +881,7 @@ export default function App() {
           </div>
 
           {/* Newsletter section */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h5 className="text-xs font-bold text-white uppercase tracking-widest">
               Stay Updated
             </h5>
@@ -887,11 +889,11 @@ export default function App() {
               <p className="text-[10px] text-slate-400 leading-normal">
                 Subscribe to our newsletter
               </p>
-              <div className="flex items-center gap-1.5 bg-slate-850 p-1.5 rounded-xl border border-slate-700/80 w-full">
+              <div className="flex items-center gap-1.5 bg-slate-800 p-1.5 rounded-xl border border-slate-700/80 w-full">
                 <input 
                   type="email" 
                   placeholder="Enter your email" 
-                  className="bg-transparent outline-hidden overflow-hidden text-[11px] placeholder-slate-600 px-1 w-full text-slate-200 border-none focus:ring-0" 
+                  className="bg-transparent outline-hidden overflow-hidden text-[11px] placeholder-slate-500 px-1 w-full min-w-0 text-slate-200 border-none focus:ring-0" 
                 />
                 <button 
                   onClick={() => alert("Subscription successfully activated. Thank you!")}

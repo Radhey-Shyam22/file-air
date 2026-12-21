@@ -170,7 +170,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
   };
 
   return (
-    <div className="p-6 md:p-8">
+    <div className="p-4 sm:p-6 md:p-8 w-full min-w-0">
       <AnimatePresence mode="wait">
         {!result ? (
           <motion.div
@@ -180,7 +180,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.25 }}
           >
-            <form onSubmit={handleUploadSubmit} className="space-y-6">
+            <form onSubmit={handleUploadSubmit} className="space-y-5 sm:space-y-6">
               
               {/* Drag Drop Area */}
               <div
@@ -189,12 +189,12 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                 onDragLeave={handleDrag}
                 onDrop={handleDrop}
                 onClick={file ? undefined : triggerFileSelect}
-                className={`relative border-2 border-dashed rounded-2xl p-8 text-center transition-all duration-300 flex flex-col items-center justify-center cursor-pointer ${
+                className={`relative border-2 border-dashed rounded-2xl p-5 sm:p-8 text-center transition-all duration-300 flex flex-col items-center justify-center cursor-pointer ${
                   dragActive 
                     ? "border-indigo-600 bg-indigo-50 scale-[0.99] shadow-inner" 
                     : file 
                       ? "border-slate-200 bg-slate-50/50 cursor-default" 
-                      : "border-slate-250 hover:border-indigo-400 bg-slate-50/30 hover:bg-slate-50/70"
+                      : "border-slate-200 hover:border-indigo-400 bg-slate-50/30 hover:bg-slate-50/70"
                 }`}
               >
                 <input
@@ -223,7 +223,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                     const SelectedFileIcon = getFileIconComponent(file.type, file.name);
                     return (
                       <div className="w-full">
-                        <div className="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-150 max-w-lg mx-auto shadow-xs text-left">
+                        <div className="flex items-center gap-3 sm:gap-4 bg-white p-3 sm:p-4 rounded-xl border border-slate-200 max-w-lg mx-auto shadow-xs text-left">
                           <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0 border border-indigo-100">
                             <SelectedFileIcon className="w-5 h-5" />
                           </div>
@@ -231,7 +231,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                             <p className="text-sm font-bold text-slate-800 truncate" title={file.name}>
                               {file.name}
                             </p>
-                            <p className="text-xs text-slate-450 font-mono mt-0.5">
+                            <p className="text-xs text-slate-500 font-mono mt-0.5">
                               {formatBytes(file.size)}
                             </p>
                           </div>
@@ -258,7 +258,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                 <motion.div 
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
-                  className="space-y-3 bg-slate-50/55 border border-slate-150 p-4 rounded-xl text-left"
+                  className="space-y-3 bg-slate-50/55 border border-slate-200 p-4 rounded-xl text-left"
                 >
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-indigo-600" />
@@ -280,7 +280,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                         className={`py-2 px-1 text-xs rounded-lg font-bold border transition-all cursor-pointer ${
                           duration === opt.value
                             ? "bg-indigo-600 border-indigo-500 text-white shadow-xs"
-                            : "bg-white border-slate-200 text-slate-500 hover:text-slate-850 hover:border-slate-350"
+                            : "bg-white border-slate-200 text-slate-500 hover:text-slate-900 hover:border-slate-300"
                         }`}
                       >
                         {opt.label}
@@ -329,7 +329,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
               {/* Uploading progress bar details */}
               {uploading && (
                 <div className="space-y-2">
-                  <div className="h-2 w-full bg-slate-100 border border-slate-150 rounded-full overflow-hidden">
+                  <div className="h-2 w-full bg-slate-100 border border-slate-200 rounded-full overflow-hidden">
                     <motion.div
                       className="h-full bg-indigo-600 rounded-full"
                       initial={{ width: 0 }}
@@ -356,7 +356,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
             transition={{ duration: 0.3 }}
             className="space-y-6 text-center"
           >
-            <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-650 flex items-center justify-center mx-auto shadow-md">
+            <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-md">
               <Check className="w-7 h-7" />
             </div>
 
@@ -373,17 +373,17 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3, delay: 0.1 }}
-              className="relative bg-slate-50 border border-slate-150 rounded-2xl p-6 shadow-xs max-w-sm mx-auto"
+              className="relative bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-xs max-w-sm mx-auto"
             >
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2.5">
                 Unified Key Code
               </p>
               
-              <div className="flex items-center justify-center gap-1.5 mb-1 bg-slate-100/50 p-2.5 rounded-xl border border-slate-150">
+              <div className="flex items-center justify-center gap-1 sm:gap-1.5 mb-1 bg-slate-100/50 p-2 sm:p-2.5 rounded-xl border border-slate-200">
                 {result.key.split("").map((char, index) => (
                   <div 
                     key={index}
-                    className="w-8 h-10 sm:w-10 sm:h-12 bg-white rounded-lg border border-slate-200 text-sm sm:text-lg font-mono font-black text-slate-950 flex items-center justify-center shadow-2xs"
+                    className="flex-1 max-w-10 h-10 sm:h-12 bg-white rounded-lg border border-slate-200 text-sm sm:text-lg font-mono font-black text-slate-950 flex items-center justify-center shadow-2xs"
                   >
                     {char}
                   </div>
@@ -394,7 +394,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                 <button
                   type="button"
                   onClick={() => copyToClipboard(result.key, false)}
-                  className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-650 hover:text-indigo-850 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 py-1.5 px-3.5 rounded-lg transition shadow-2xs cursor-pointer"
+                  className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 py-1.5 px-3.5 rounded-lg transition shadow-2xs cursor-pointer"
                 >
                   {copiedKey ? (
                     <>
@@ -417,7 +417,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3, delay: 0.15 }}
-              className="bg-slate-50/55 border border-slate-150 p-4 rounded-xl text-left shadow-2xs animate-fade-in"
+              className="bg-slate-50/60 border border-slate-200 p-3.5 sm:p-4 rounded-xl text-left shadow-2xs animate-fade-in"
             >
               <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1.5">
                 Instant Shareable Link
@@ -434,16 +434,16 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                   className="p-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg border border-indigo-100 transition-all shrink-0 cursor-pointer flex items-center justify-center h-9.5 w-9.5 shadow-2xs"
                   title="Copy Link URL"
                 >
-                  {copiedLink ? <Check className="w-4 h-4 text-emerald-650" /> : <Copy className="w-4 h-4" />}
+                  {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
-              <div className="text-[10px] text-slate-400 mt-2.5 flex items-center gap-1.5 font-bold">
+              <div className="text-[10px] text-slate-400 mt-2.5 flex flex-wrap items-center gap-1.5 font-bold">
                 <span>Uploaded:</span>
                 {(() => {
                   const SuccessFileIcon = getFileIconComponent(result.file.mimetype, result.file.filename);
-                  return <SuccessFileIcon className="w-3.5 h-3.5 text-indigo-500" />;
+                  return <SuccessFileIcon className="w-3.5 h-3.5 text-indigo-500 shrink-0" />;
                 })()}
-                <span className="text-slate-700 truncate max-w-[180px] sm:max-w-[240px]" title={result.file.filename}>
+                <span className="text-slate-700 truncate max-w-[160px] sm:max-w-[240px]" title={result.file.filename}>
                   {result.file.filename}
                 </span>
                 <span className="text-slate-300">•</span>
@@ -457,7 +457,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3, delay: 0.2 }}
-              className="bg-slate-50/55 border border-slate-150 rounded-xl overflow-hidden shadow-2xs"
+              className="bg-slate-50/55 border border-slate-200 rounded-xl overflow-hidden shadow-2xs"
             >
               <button
                 type="button"
@@ -468,7 +468,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                   <QrCode className="w-4 h-4 text-indigo-600" />
                   <span>Scan Mobile QR Code</span>
                 </div>
-                <span className="text-[9px] bg-white border border-slate-150 text-slate-500 px-2.5 py-0.5 rounded-full font-mono font-semibold">
+                <span className="text-[9px] bg-white border border-slate-200 text-slate-500 px-2.5 py-0.5 rounded-full font-mono font-semibold">
                   {showQr ? "HIDE" : "SHOW"}
                 </span>
               </button>
@@ -481,8 +481,8 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <div className="p-4 border-t border-slate-150 bg-white flex flex-col items-center justify-center space-y-3">
-                      <div className="p-3 bg-white rounded-2xl border border-slate-150 shadow-xs flex items-center justify-center">
+                    <div className="p-4 border-t border-slate-200 bg-white flex flex-col items-center justify-center space-y-3">
+                      <div className="p-3 bg-white rounded-2xl border border-slate-200 shadow-xs flex items-center justify-center">
                         <QRCodeSVG
                           value={getFullDownloadUrl(result.key)}
                           size={135}
@@ -510,7 +510,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
             >
               <button
                 onClick={resetUploadForm}
-                className="flex-1 h-9.5 bg-slate-50 hover:bg-slate-100 border border-slate-150 text-slate-700 font-bold text-xs rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="flex-1 h-9.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
                 <Plus className="w-3.5 h-3.5 text-slate-500" />
                 <span>Upload Another</span>
@@ -519,7 +519,7 @@ export default function UploadSection({ onUploadSuccess }: UploadSectionProps) {
               <button
                 onClick={handleRevoke}
                 disabled={revoking}
-                className="flex-1 h-9.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-150 disabled:opacity-50 font-bold text-xs rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="flex-1 h-9.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 disabled:opacity-50 font-bold text-xs rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                 title="Cancel sharing and purge file immediately"
               >
                 {revoking ? (

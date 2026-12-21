@@ -207,7 +207,7 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
   };
 
   return (
-    <div className="p-6 md:p-8">
+    <div className="p-4 sm:p-6 md:p-8 w-full min-w-0">
       <AnimatePresence mode="wait">
         {!fileDetails ? (
           /* CODE SEARCH MODE */
@@ -218,7 +218,7 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.25 }}
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
               
               <div className="text-center space-y-2.5 max-w-sm mx-auto">
                 <div className="mx-auto w-11 h-11 bg-indigo-50 border border-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center shadow-2xs">
@@ -233,16 +233,15 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
               </div>
 
               {/* Key Code Block Inputs */}
-              <div className="max-w-xs mx-auto space-y-4">
+              <div className="max-w-xs mx-auto space-y-4 w-full">
                 <div className="relative">
                   <input
                     type="text"
                     value={keyInput}
                     onChange={handleKeyChange}
                     placeholder="E.G. X9BD4T"
-                    className="w-full tracking-[0.25em] font-mono text-center text-xl font-black uppercase border border-slate-250 focus:border-indigo-550 focus:ring-4 focus:ring-indigo-100 outline-none h-14 bg-slate-50 rounded-xl text-slate-950 placeholder:text-slate-350 placeholder:tracking-normal transition-all pr-12 shadow-2xs"
+                    className="w-full tracking-[0.2em] sm:tracking-[0.25em] font-mono text-center text-lg sm:text-xl font-black uppercase border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none h-13 sm:h-14 bg-slate-50 rounded-xl text-slate-950 placeholder:text-slate-400 placeholder:tracking-normal transition-all pr-12 shadow-2xs"
                     maxLength={6}
-                    autoFocus
                   />
                   {keyInput.length === 6 && !loading ? (
                     <button
@@ -322,17 +321,17 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
             {(() => {
               const DynamicFileIcon = getFileIconComponent(fileDetails.mimetype, fileDetails.filename);
               return (
-                <div className="w-14 h-14 rounded-full bg-indigo-50 border border-indigo-150 text-indigo-650 flex items-center justify-center mx-auto shadow-md">
+                <div className="w-14 h-14 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-md">
                   <DynamicFileIcon className="w-7 h-7" />
                 </div>
               );
             })()}
 
-            <div className="space-y-2">
-              <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-650 text-[10px] font-mono uppercase tracking-widest font-extrabold shadow-2xs">
+            <div className="space-y-2 min-w-0">
+              <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-[10px] font-mono uppercase tracking-widest font-extrabold shadow-2xs">
                 <span>Key Verified:</span> {fileDetails.key}
               </div>
-              <h3 className="text-base font-black text-slate-900 truncate px-4" title={fileDetails.filename}>
+              <h3 className="text-base font-black text-slate-900 truncate px-2 sm:px-4" title={fileDetails.filename}>
                 {fileDetails.filename}
               </h3>
               <p className="text-xs text-slate-500 font-bold">
@@ -341,13 +340,13 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
             </div>
 
             {/* Expire and count indicators summary */}
-            <div className="grid grid-cols-2 gap-3.5 bg-slate-50 border border-slate-150 p-4 rounded-xl text-left shadow-2xs">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3.5 bg-slate-50 border border-slate-200 p-4 rounded-xl text-left shadow-2xs">
               <div>
                 <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
                   Active Lifespan
                 </p>
                 <p className="text-xs font-bold text-slate-700 mt-1.5 flex items-center gap-1.5 font-mono">
-                  <Clock className="w-3.5 h-3.5 text-indigo-600 animate-pulse" />
+                  <Clock className="w-3.5 h-3.5 text-indigo-600 animate-pulse shrink-0" />
                   {timeRemaining}
                 </p>
               </div>
@@ -372,13 +371,13 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
             )}
 
             {isDownloading ? (
-              <div className="space-y-4 p-4 border border-indigo-150 bg-indigo-50/50 rounded-2xl text-left shadow-2xs">
+              <div className="space-y-4 p-4 border border-indigo-100 bg-indigo-50/50 rounded-2xl text-left shadow-2xs">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-indigo-650 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider flex items-center gap-1.5">
                     <RefreshCcw className="w-3.5 h-3.5 animate-spin text-indigo-600" />
                     Downloading...
                   </span>
-                  <span className="text-xs font-mono font-black text-indigo-605">
+                  <span className="text-xs font-mono font-black text-indigo-600">
                     {downloadProgress}%
                   </span>
                 </div>
@@ -394,7 +393,7 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
                 </div>
 
                 {/* Stats row */}
-                <div className="grid grid-cols-2 gap-3 pt-1 text-xs font-medium">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 pt-1 text-xs font-medium">
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
                       Downloaded
@@ -403,7 +402,7 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
                       {formatBytes(downloadedBytes)} <span className="text-slate-400 font-medium">/ {formatBytes(fileDetails.size)}</span>
                     </span>
                   </div>
-                  <div className="text-right">
+                  <div className="min-[380px]:text-right">
                     <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
                       Speed
                     </span>
@@ -414,13 +413,13 @@ export default function DownloadSection({ initialKey = "", onDownloadExecuted }:
                 </div>
 
                 {/* ETA and Cancel row */}
-                <div className="flex justify-between items-center pt-2 border-t border-slate-150 text-xs font-bold">
-                  <span className="text-slate-450 font-mono italic font-medium">
+                <div className="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-200 text-xs font-bold">
+                  <span className="text-slate-500 font-mono italic font-medium">
                     {downloadEta || "estimating..."}
                   </span>
                   <button
                     onClick={cancelDownload}
-                    className="px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-150 rounded-lg transition shadow-2xs cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg transition shadow-2xs cursor-pointer"
                   >
                     Cancel
                   </button>

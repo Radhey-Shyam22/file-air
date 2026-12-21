@@ -55,38 +55,38 @@ export default function StatsDashboard({ refreshTrigger }: StatsDashboardProps) 
   }
 
   return (
-    <div className="border-t border-slate-150 bg-slate-50/20 p-6 md:px-8">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-          <Activity className="w-4 h-4 text-slate-500 animate-pulse" />
-          Network Cache Monitor
+    <div className="w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50/40 p-4 sm:p-5 md:p-6">
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2 min-w-0">
+          <Activity className="w-4 h-4 text-slate-500 animate-pulse shrink-0" />
+          <span className="truncate">Network Cache Monitor</span>
         </h3>
         
         <button
           onClick={fetchStats}
           disabled={isRefreshing}
-          className="text-slate-500 hover:text-indigo-600 transition-colors duration-200 disabled:opacity-50 flex items-center gap-1.5 text-xs font-bold cursor-pointer"
+          className="text-slate-500 hover:text-indigo-600 transition-colors duration-200 disabled:opacity-50 flex items-center gap-1.5 text-xs font-bold cursor-pointer shrink-0"
           title="Force Refresh Data"
         >
-          <RefreshCw className={`w-3.5 h-3.5 text-slate-450 ${isRefreshing ? 'animate-spin text-indigo-600' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 text-slate-400 ${isRefreshing ? 'animate-spin text-indigo-600' : ''}`} />
           {isRefreshing ? "Syncing..." : "Sync"}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
         {/* Active Shares */}
         <motion.div 
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="bg-white p-4 rounded-xl border border-slate-150/70 flex items-center gap-4 hover:border-indigo-250 transition-all duration-300 shadow-2xs"
+          className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/70 flex items-center gap-3.5 sm:gap-4 hover:border-indigo-200 transition-all duration-300 shadow-2xs min-w-0"
         >
-          <div className="p-2.5 bg-indigo-50 rounded-lg text-indigo-600 border border-indigo-100 shadow-3xs">
+          <div className="p-2.5 bg-indigo-50 rounded-lg text-indigo-600 border border-indigo-100 shrink-0">
             <Database className="w-5 h-5" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Links</p>
-            <p className="text-lg font-black tracking-tight text-slate-900 font-mono mt-0.5">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">Active Links</p>
+            <p className="text-base sm:text-lg font-black tracking-tight text-slate-900 font-mono mt-0.5 truncate">
               {stats?.activeTransfers ?? 0}
             </p>
           </div>
@@ -97,14 +97,14 @@ export default function StatsDashboard({ refreshTrigger }: StatsDashboardProps) 
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.05 }}
-          className="bg-white p-4 rounded-xl border border-slate-150/70 flex items-center gap-4 hover:border-violet-250 transition-all duration-300 shadow-2xs"
+          className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/70 flex items-center gap-3.5 sm:gap-4 hover:border-violet-200 transition-all duration-300 shadow-2xs min-w-0"
         >
-          <div className="p-2.5 bg-violet-50 rounded-lg text-violet-600 border border-violet-100 shadow-3xs">
+          <div className="p-2.5 bg-violet-50 rounded-lg text-violet-600 border border-violet-100 shrink-0">
             <HardDrive className="w-5 h-5" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Shared Bandwidth</p>
-            <p className="text-lg font-black tracking-tight text-slate-900 font-mono mt-0.5">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">Shared Bandwidth</p>
+            <p className="text-base sm:text-lg font-black tracking-tight text-slate-900 font-mono mt-0.5 truncate">
               {formatBytes(stats?.totalBytesShared ?? 0, 1)}
             </p>
           </div>
@@ -115,14 +115,14 @@ export default function StatsDashboard({ refreshTrigger }: StatsDashboardProps) 
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.1 }}
-          className="bg-white p-4 rounded-xl border border-slate-150/70 flex items-center gap-4 hover:border-cyan-250 transition-all duration-300 shadow-2xs"
+          className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/70 flex items-center gap-3.5 sm:gap-4 hover:border-cyan-200 transition-all duration-300 shadow-2xs min-w-0"
         >
-          <div className="p-2.5 bg-cyan-50 rounded-lg text-cyan-600 border border-cyan-100 shadow-3xs">
+          <div className="p-2.5 bg-cyan-50 rounded-lg text-cyan-600 border border-cyan-100 shrink-0">
             <Activity className="w-5 h-5" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Cache</p>
-            <p className="text-lg font-black tracking-tight text-slate-900 font-mono mt-0.5">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">Active Cache</p>
+            <p className="text-base sm:text-lg font-black tracking-tight text-slate-900 font-mono mt-0.5 truncate">
               {formatBytes(stats?.activeBytes ?? 0, 1)}
             </p>
           </div>
